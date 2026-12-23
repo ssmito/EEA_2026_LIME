@@ -1,0 +1,52 @@
+output_dir: ./imagenet_lobos_huskies
+model_path: ./modelo/blackbox.pt2
+
+huggingface:
+  # Nombre de la variable que contiene el token de lectura.
+  # Si no existe, la notebook pedirá el token con entrada oculta.
+  token_env: 'SIN_USO'
+
+dataset:
+  repo_id: ILSVRC/imagenet-1k
+  split: train
+  val_split: validation
+  classes:
+    248: husky   # n02109961, Eskimo dog / husky
+    269: lobo    # n02114367, timber wolf / grey wolf
+
+review:
+  # Cantidad máxima de fotos por clase. null muestra todas.
+  max_images_per_class: null
+  images_per_row: 8
+  thumbnail_size: 200
+  images_per_page: 40
+
+train:
+  lobos: [
+    '269-07cecd39', '269-14cc6564', '269-1a3c950b', '269-21ddd56f', '269-25f780d3','269-2c4ff325', '269-2e0ffec6', '269-3782d6af', '269-37cd32e9', '269-3db42ba9',
+    '269-44c62a22', '269-4936feaf', '269-4d1610d0', '269-4cb6dc3e', '269-5c881ea9','269-658d5526', '269-6e61dfc6', '269-701a99b8', '269-6fe7f9ec', '269-7ce3f4fd',
+    '269-7d402a56', '269-7ea3174c', '269-85cff053', '269-8b46419b', '269-8c2257db','269-982655da', '269-a10a7612', '269-a06e38cc', '269-a526b306', '269-a419f99d',
+    '269-ab050abc', '269-b531681f', '269-c4320724', '269-c5548155', '269-c72b168a','269-cb7216c3', '269-d3ec811b', '269-d93fa971', '269-d9a2ba2a', '269-dec12a38',
+    '269-e021d12c', '269-ec20bf3d', '269-ef703373', '269-f362a9e8', '269-f4943113','269-fd144219', '269-fdf11d0e', '269-fea70f1d', '269-ff633cf4', '269-64044864'
+  ]
+  huskys: [
+    '248-00116ac9', '248-0c03f4c0', '248-1497e8af', '248-195be581', '248-18dca965','248-1d44f278', '248-20ab025f', '248-2642aa59', '248-283686a6', '248-29a03a30',
+    '248-2d40370c', '248-2de1aad3', '248-2ea5e877', '248-36321248', '248-379aec87','248-3b0cee10', '248-3f417976', '248-3fffd00c', '248-43a2c175', '248-449ba604',
+    '248-4ee22a41', '248-5049a7e1', '248-53a2d261', '248-5c12610e', '248-5b86b661','248-5cf4bc02', '248-5f41536c', '248-62878bcc', '248-6caade04', '248-6f785bdb',
+    '248-7cbd0db3', '248-84965960', '248-873e53e7', '248-8ec97601', '248-97b1fbb1','248-9a0af5e4', '248-ab24db2d', '248-b84bd793', '248-d041b6d9', '248-d034d5f2',
+    '248-d1cd815a', '248-dacf5d14', '248-e1108f9e', '248-e2ec6161', '248-e5d05bf0','248-ebd1c4e9', '248-f229fa78', '248-f30d1ad7', '248-ffde2a71', '248-e2d61daf'
+  ]
+
+validation:
+  cantidad_por_clase: 50
+
+lime:
+  color_mascara: [128, 128, 128]  # gris RGB
+  superpixeles: 50
+  compactacion: 10
+  perturbaciones: 1000
+  ancho_kernel: 0.25
+  regularizacion: 1.0
+  imagenes_a_mostrar: 6
+  superpixeles_a_mostrar: 10
+  columnas_matriz: 20

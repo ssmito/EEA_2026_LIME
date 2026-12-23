@@ -56,6 +56,10 @@ La carpeta `modelo` está excluida del repositorio por `.gitignore`: el modelo e
 
 Una vez exportado, ejecutar las celdas de la notebook de LIME elegida en orden. Las tablas interactivas permiten seleccionar una perturbación y observar los superpíxeles ocultos.
 
+## Autores
+
+Trabajo realizado por **Marco Elli**, **Marcos Federico Rios** y **Luis Suarez**.
+
 ## Referencia
 
 Ribeiro, M. T., Singh, S. y Guestrin, C. (2016). [*“Why Should I Trust You?”: Explaining the Predictions of Any Classifier*](https://arxiv.org/abs/1602.04938).
